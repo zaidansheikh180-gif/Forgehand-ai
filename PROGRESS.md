@@ -9,16 +9,20 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 
 ## Current status
 - Repo created with README, MIT license and Node .gitignore (Verified).
-- Doc spine: drafts under owner review. No application code. Nothing is built.
+- Doc spine committed to main. Phase 1 (TASK-001) core scaffold committed and verified (2026-12-08): Node 22, TypeScript, Express, better-sqlite3. No agent features yet.
 - Blocked: design (undecided), Notion auth method. GitHub auth and access rules are decided; the list of write repos is TBD.
 
 ## Next up
-1. Owner reviews the spine files and answers open questions.
-2. Commit approved docs to main, one file per commit (owner wants no new branch).
-3. TRD decisions (framework, Node version), then TASK-001.
+1. Owner runs the Phase 1 scaffold on his PC (commands in README) and confirms.
+2. Phase 2: TASK-002, SQLite file, migrations and tables from BACKEND_SCHEMA.
+3. Open design decisions (3D page) and the frontend framework question can proceed in parallel.
 
 ## Log
 ### 2026-12-08
 - Repo Forgehand-ai created by the owner.
 - Owner decisions after drafts: build the working core first; GitHub and Notion are the first v1 integrations; plugin route is an MCP server; GitHub auth is a fine-grained personal access token (read on all repos, write on chosen repos only), stored in .env; GitHub access is read on all repos and write on chosen repos only, via feature branch plus PR, never main; Forgehand-ai itself is committed to main.
 - Interview answered. Spine drafted: PRD, TRD, APP_FLOW, UI_UX_BRIEF, BACKEND_SCHEMA, IMPLEMENTATION_PLAN, README, ARCHITECTURE, PROGRESS, DESIGN. Not committed yet.
+
+### 2026-12-08 (later)
+- Stack decisions by the owner: Node 22, TypeScript, Express, better-sqlite3, npm; Cloudflare Pages chosen for frontend hosting, backend stays local.
+- Phase 1 (TASK-001) committed to main: TypeScript scaffold (server/, tests/, web/ placeholder), .env.example with env names only, ESLint flat config, node:test tests, package-lock. install, build, lint, test, hello and the /health endpoint verified clean on Node 22 by Instinct; owner to confirm on his PC.
