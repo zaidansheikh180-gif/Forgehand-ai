@@ -1,1 +1,41 @@
-# Forgehand-ai
+# Forgehand
+
+A personal AI agent that plans and builds small apps with free LLM models. Planned: several workers share one memory, every step is a git commit, and risky actions need your approval. For one user (the owner).
+
+**Status: pre-code.** The docs are written. No application code exists yet. See [PROGRESS.md](PROGRESS.md).
+
+## The experience (planned)
+You type a task. The agent shows a plan, writes files into a local folder, shows a live preview, and commits each step. A 3D, scroll-animated page makes the agent feel alive (design not decided).
+
+## Stack
+| Part | Status |
+| --- | --- |
+| Node.js + TypeScript | Proposed |
+| SQLite shared memory | Chosen |
+| Models through FreeLLMAPI, by base URL only | Chosen. Gateway: https://github.com/tashfeenahmed/freellmapi |
+| 3D page (Three.js, GSAP) | Proposed |
+| Runs on the owner's PC | Chosen |
+
+Details: [TRD.md](TRD.md). Secrets live in a local .env that is never committed; names are in the TRD.
+
+## Later goals
+Planned order: working core first, then GitHub and Notion connections, then the 3D page. Later: more apps such as Composio, and expose the agent as an MCP server so VS Code, Claude Code and other coding harnesses can use it. GitHub will use a fine-grained token (read on all repos, write on chosen repos only), kept in .env; Notion auth is still TBD; MCP tool design is TBD.
+
+## Build order
+See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+
+## Setup and commands
+TBD. Nothing is scaffolded yet.
+
+## Project documents
+- [PRD.md](PRD.md): what and why
+- [TRD.md](TRD.md): stack and constraints
+- [APP_FLOW.md](APP_FLOW.md): screens and journeys
+- [UI_UX_BRIEF.md](UI_UX_BRIEF.md): look and feel (all TBD)
+- [BACKEND_SCHEMA.md](BACKEND_SCHEMA.md): data model
+- [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md): order of work
+- [ARCHITECTURE.md](ARCHITECTURE.md): system overview
+- [PROGRESS.md](PROGRESS.md): status and log
+- [DESIGN.md](DESIGN.md): design rules
+
+License: MIT (see LICENSE).
