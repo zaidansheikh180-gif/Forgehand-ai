@@ -17,7 +17,7 @@ Status labels used in every doc: Verified, Chosen, Proposed, Planned, Assumption
 ## Product outcome and release boundary
 - Desired outcome (Chosen): the owner describes an app, the agent plans, builds, previews and commits it in a local folder, asking before risky actions.
 - Build order (Chosen, owner: "we'll build the working core first"): FR-001 to FR-007 working with a plain page first. Then GitHub and Notion integrations (v1, owner: "for v1, we'll first connect GitHub and notion"). The 3D scroll page (FR-008) comes after the core. Whether FR-008 counts as part of v1: TBD.
-- Non-goals: public hosting, multi-user, bundling the gateway.
+- Non-goals: public hosting of the backend and agent, multi-user, bundling the gateway.
 
 ## Requirements catalogue
 | ID | Requirement | Priority | Status | Acceptance criteria (Proposed) |
