@@ -33,3 +33,13 @@ New tokens or components are added here first, then used.
 
 ## Open questions
 Direction, palette, fonts, the 3D subject, what "generic AI-looking" means to the owner.
+
+## Button spec (Chosen, source: user-provided spec)
+Applies to every button.
+- Height: 48px on mobile, 40px on desktop.
+- Side padding: 24px (half the mobile height).
+- Label: 16px Semi Bold, verb first.
+- Corner radius: one value everywhere.
+- Contrast: 4.5:1 for text, 3:1 for the border.
+- States: all 6, not just default.
+- Primary: one per screen.
