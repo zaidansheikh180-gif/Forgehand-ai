@@ -18,6 +18,11 @@ Status labels used in every doc: Verified, Chosen, Proposed, Planned, Assumption
 - Desired outcome (Chosen): the owner describes an app, the agent plans, builds, previews and commits it in a local folder, asking before risky actions.
 - Build order (Chosen, owner: "we'll build the working core first"): FR-001 to FR-007 working with a plain page first. Then GitHub and Notion integrations (v1, owner: "for v1, we'll first connect GitHub and notion"). The 3D scroll page (FR-008) comes after the core. Whether FR-008 counts as part of v1: TBD.
 - Non-goals: public hosting of the backend and agent, multi-user, bundling the gateway.
+- Delivery surfaces (Chosen, owner): the frontend is an installable PWA on mobile and desktop, alongside the website and the MCP plugin. Single user, the owner.
+- Backend and agent stay on the owner's PC for v1 (Chosen). A hosted backend is a later option; it could only work through GitHub repos and would hold keys on a server.
+- Later (Proposed): reach the PC backend from his phone away from home through a private link such as Tailscale, never a public tunnel.
+- Away mode (Chosen, later feature): the website lets the owner paste any model's API key, stored only in his browser, and calls providers directly, so he can use it away from his PC. It keeps all features (planner, sub-agents, shared memory, GitHub, Notion) except local folder editing, which needs the PC backend. Use only on his own devices. TBD: how the agent loop and shared memory run in the browser (for example IndexedDB or sqlite-wasm), which providers allow direct browser calls (CORS), and how the key is stored safely.
+- Fetch models (Chosen requirement): the main chat screen has a Fetch models button and a clearly visible dropdown to pick which model to work with, in both PC mode and Away mode, filled from the provider's OpenAI-compatible /v1/models. See FR-012.
 
 ## Requirements catalogue
 | ID | Requirement | Priority | Status | Acceptance criteria (Proposed) |
@@ -33,6 +38,7 @@ Status labels used in every doc: Verified, Chosen, Proposed, Planned, Assumption
 | FR-009 | GitHub connection to work on owner's repos | Must (v1, after core) | Planned | Chosen by the owner: read access on all his repos; write only on a few chosen repos; on those, work on a feature branch and open a PR, never touch their main. Auth Chosen: fine-grained PAT, in .env. TBD: the list of write repos. Starts after the core. |
 | FR-010 | Integrations layer, first app Notion in v1; more apps later (Composio, others) | Must for Notion (v1, after core); Nice for the rest | Blocked | TBD: Notion auth method, what the agent may read or change, and approval rules for writes. |
 | FR-011 | Agent usable as a plugin in a host tool | Nice (later) | Planned | Route Chosen by the owner: expose the agent as an MCP server so VS Code, Claude Code and other coding harnesses can use it. TBD: which tools it exposes, which host first, and whether a VS Code panel is also wanted. |
+| FR-012 | Fetch models button and visible model dropdown on the main chat screen (PC mode and Away mode) | Must | Planned | Chosen by the owner: pick which model to work with from a clearly visible dropdown filled by fetching the provider's OpenAI-compatible /v1/models. Acceptance (Proposed): the dropdown is visible; it is populated after the fetch; it shows an error state if the fetch fails. Reason: the owner's earlier TensorEngine Fetch models showed no dropdown. |
 
 Repo workflow for this project (Chosen by the owner: "don't create a new branch, work in main itself"): Forgehand-ai changes, including these docs, are committed to main, no new branch. This applies to the Forgehand-ai repo itself; it does not change the FR-009 rule for other repos.
 
