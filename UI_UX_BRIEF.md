@@ -22,6 +22,8 @@ The owner said the design is "we'll think about it". All visual values are TBD. 
 
 ## Key UI patterns (Proposed)
 Chat thread, plan list, worker status strip, preview pane, approval overlay. Layout TBD.
+Model picker (Chosen by the owner): a Fetch models button with a clearly visible dropdown on the main chat screen, in PC mode and Away mode, to pick which model to work with. The dropdown must be visible, populated after a fetch, and show an error state if the fetch fails.
+Side navigation (Chosen by the owner): a ChatGPT-style side navigation on the website, collapsible, with chat history and links to API keys, Settings and Integrations, plus more sections (TBD). The visual design stays TBD. The button spec in DESIGN.md applies to every button in it.
 
 ## Accessibility goals (Proposed)
 Reduced-motion setting that stops scroll and idle animation; keyboard use for chat and approvals; visible focus; text contrast checked once colors exist; 3D layer must not be the only way to read agent status.
@@ -37,3 +39,4 @@ DESIGN.md owns reusable rules; this brief must not contradict it.
 3. Which scroll moments matter (what changes as you scroll)?
 4. Any reference sites or apps you like?
 5. Mobile needed?
+6. Side navigation: which sections besides API keys, Settings and Integrations, and how does it collapse on mobile?
