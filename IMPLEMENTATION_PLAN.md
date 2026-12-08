@@ -4,7 +4,7 @@ All Planned. Order follows dependencies. Proposed by Instinct, not yet approved.
 
 | Field | Content |
 | --- | --- |
-| Phase 1 Setup | TASK-001 Scaffold TypeScript project, .env.example with names only, lint and test scripts. Goal: repo runs a hello command. Done when: install, build and test commands run clean and are written into README (Verified by running them). Blocked on TRD open questions 1 and 2. |
+| Phase 1 Setup | TASK-001 Scaffold TypeScript project, .env.example with names only, lint and test scripts. Done (2026-12-08): Node 22 + TypeScript + Express scaffold committed to main; .env.example carries env names only; install, build, lint, test and hello verified clean on Node 22 by Instinct, commands written into README (owner to confirm on his PC). TRD open questions 2 and 3 settled (Node 22, npm, Express, better-sqlite3); question 1 (web framework) stays open and does not block the server scaffold. |
 | Phase 2 Database | TASK-002 SQLite file, migrations, tables from BACKEND_SCHEMA. Done when: migration runs on an empty DB and a test inserts and reads memory_entries. |
 | Phase 3 Auth | Not applicable for v1: single local user, no login. Safe GitHub and app auth is handled in Phase 8 below. |
 | Phase 4 Core Feature 1: Gateway client and single agent loop | TASK-003 Call the gateway by LLM_BASE_URL; list models; send a chat request; stream the reply; log X-Routed-Via. TASK-004 Plan-then-write loop for one agent, writes files only inside WORKSPACE_DIR. Done when: a small task produces a plan and files in a test folder, with the 429 and error paths tested (TEST-001). |
@@ -31,3 +31,4 @@ First slice: type a task, get a plan, one file written, one commit, with approva
 1. Order is now: core (phases 1 to 7), then GitHub and Notion (phase 8), then the 3D page (phase 9), then MCP plugin (phase 10). Is the 3D page part of v1? TBD.
 2. Done criteria for v1.
 3. Does the owner want the workers comparison test before building more?
+
