@@ -6,7 +6,7 @@
 | Backend | Proposed: Node.js + TypeScript server that runs the agent loop, workers, file writes, git and preview. The repo was created with the Node .gitignore (Verified in repo). |
 | Database | Chosen: SQLite for shared worker memory. Proposed: one SQLite file with separate tables per job (memory, plans, run logs, settings). Splitting into more databases, e.g. a vector store for semantic memory search, is a later option only if plain search stops being enough (not decided). Library: TBD. |
 | Auth | Local single user, no login (Proposed, follows "just me"). GitHub: fine-grained personal access token (read on all repos, write on chosen repos only), stored in .env (Chosen by the owner). Notion: TBD. |
-| Hosting | Chosen: runs on the owner's PC. No public hosting. |
+| Hosting | Chosen: backend and agent run on the owner's PC; frontend hosted on Cloudflare Pages. |
 | Third-party APIs | FreeLLMAPI, self-hosted, OpenAI-compatible, used by base URL only (Chosen). Purpose: route to free models. Cost: free; upstream limits depend on provider and model (https://freellmapi.co/models). Providers configured by owner: NVIDIA, OpenRouter and 3 more (names TBD). GitHub API: v1 integration after the core; auth Chosen (fine-grained PAT, in .env); repos and permissions TBD. Notion API (v1 integration, Chosen; auth and scope TBD). Composio and other apps: later, TBD. |
 | Key Libraries | TBD. MCP server SDK (later, for the plugin route): TBD. Candidates, all Proposed: openai SDK (talk to the gateway), three, gsap, a SQLite driver, a git wrapper. |
 | Environment Variables (names only) | Proposed: LLM_BASE_URL (gateway URL, e.g. one ending in /v1), LLM_API_KEY (secret, the gateway's unified key), WORKSPACE_DIR (folder where projects live), GITHUB_TOKEN (secret, fine-grained PAT; name Proposed), MAX_WORKERS (default 3), DB_PATH (SQLite file). Server-only; none are client-exposed. Values never in the repo. |
@@ -20,7 +20,7 @@
 | Gateway by base URL | Chosen |
 | Three.js + GSAP | Proposed |
 | React/Vite | TBD |
-| Local-only hosting | Chosen |
+| Backend and agent local-only | Chosen |
 | Cloudflare Pages (frontend hosting) | Chosen. Backend stays local. |
 
 ## Gateway facts (Verified from https://github.com/tashfeenahmed/freellmapi README)
