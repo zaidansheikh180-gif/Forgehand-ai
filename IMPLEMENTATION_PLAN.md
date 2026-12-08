@@ -15,7 +15,7 @@ All Planned. Order follows dependencies. Proposed by Instinct, not yet approved.
 | Phase 9 3D scroll experience | TASK-014 Decide design (DESIGN.md, UI_UX_BRIEF.md). TASK-015 Build 3D scroll page driven by real agent state. Done when: page matches approved design, reduced-motion works, runs acceptably on the owner's PC (target TBD). Blocked on design. |
 | Phase 10 Plugin packaging (later) | TASK-016 Expose the agent core as an MCP server (route Chosen) for VS Code, Claude Code and other coding harnesses. Verify the current MCP spec and each host's docs first. Done when: one host can call the agent and approvals still gate shell and delete. Order of hosts TBD. |
 | Phase 11 Testing | TEST-006 Security pass: no secrets in repo or logs, workspace boundary, approvals. TEST-007 Accessibility pass on UI. |
-| Phase 12 Deploy | Not applicable: local only. Release is a tagged commit and README instructions. |
+| Phase 12 Deploy | Backend and agent: not applicable, local only. Frontend: hosted on Cloudflare Pages. Release is a tagged commit and README instructions. |
 | Done Criteria | TBD, owner to set. Proposed: JRN-001 and JRN-002 pass on the owner's PC, workers comparison recorded, README commands verified, no secrets in git history. |
 
 ## Traceability (Proposed)
