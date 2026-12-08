@@ -21,7 +21,7 @@
 | Three.js + GSAP | Proposed |
 | React/Vite | TBD |
 | Local-only hosting | Chosen |
-| Cloudflare Pages (3D landing page only, later) | Proposed. Not needed for the core. |
+| Cloudflare Pages (frontend hosting) | Chosen. Backend stays local. |
 
 ## Gateway facts (Verified from https://github.com/tashfeenahmed/freellmapi README)
 - Exposes an OpenAI-compatible API under /v1, including /v1/chat/completions and /v1/models.
