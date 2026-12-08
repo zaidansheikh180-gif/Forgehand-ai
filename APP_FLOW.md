@@ -4,8 +4,8 @@ Everything here is Planned. Screen split depends on PRD open question 4 (is chat
 
 | Field | Content |
 | --- | --- |
-| Pages List | SCR-001 Home: 3D scroll page (Proposed). SCR-002 Agent workspace: chat, plan, worker status, live preview (Proposed). SCR-003 Approvals: prompts for shell commands and deletes, shown as an overlay (Proposed). SCR-004 Settings: gateway URL, workspace folder, max workers (Proposed). Whether SCR-001 and SCR-002 are one page: TBD. |
-| Navigation Type | TBD. Proposed: scroll-driven single page for the experience, with the workspace as a section or a second route. |
+| Pages List | SCR-001 Home: 3D scroll page (Proposed). SCR-002 Agent workspace: chat, plan, worker status, live preview (Proposed). SCR-003 Approvals: prompts for shell commands and deletes, shown as an overlay (Proposed). SCR-004 Settings: gateway URL, workspace folder, max workers (Proposed). Whether SCR-001 and SCR-002 are one page: TBD. Side navigation destinations (Chosen, exact list TBD): chat history, API keys, Settings, Integrations. Each becomes a screen once the list is settled. |
+| Navigation Type | TBD. Proposed: scroll-driven single page for the experience, with the workspace as a section or a second route. Side navigation (Chosen by the owner): a ChatGPT-style, collapsible side navigation on the website with chat history and links to API keys, Settings and Integrations, plus more sections (TBD). |
 | First Screen | SCR-001 Home (Proposed). |
 | Auth Flow | None. Single local user, no login (Proposed, follows "just me"). GitHub and app connections have their own flow: TBD, Blocked. |
 | Core User Journey 1 (JRN-001) | Build an app. Preconditions: gateway running, base URL set, workspace folder set. Steps: 1 Owner types a task. 2 Agent shows a plan. 3 Owner approves the plan (Proposed). 4 Workers write files; preview updates. 5 Each step ends in one git commit (branch policy for generated projects: TBD). 6 Owner sees the finished preview. Outcome: working project in the workspace folder. Requirements: FR-001 to FR-005, FR-007. |
@@ -29,3 +29,4 @@ JRN-001 to TEST-001 (end to end small app), JRN-002 to TEST-002 (no command runs
 2. Does the owner approve plans before writing, or only risky actions? Blocks JRN-001 step 3.
 3. Mobile support needed? TBD.
 4. What does the 3D page show while the agent works (state mapping)? Blocks DESIGN.
+5. Which sections besides API keys, Settings and Integrations go in the side navigation, and does it replace the Settings drawer? Blocks the screen list.
