@@ -23,6 +23,9 @@
 | React/Vite | TBD |
 | Backend and agent local-only | Chosen |
 | Cloudflare Pages (frontend hosting) | Chosen. Backend stays local. |
+| Backend and agent on the owner's PC for v1 | Chosen. A hosted backend is a later option: it could only work through GitHub repos and would hold keys on a server. |
+| Frontend as an installable PWA (mobile and desktop), alongside the website and the MCP plugin | Chosen. Single user, the owner. |
+| Phone access away from home through a private link such as Tailscale, never a public tunnel | Proposed, later. |
 
 ## Gateway facts (Verified from https://github.com/tashfeenahmed/freellmapi README)
 - Exposes an OpenAI-compatible API under /v1, including /v1/chat/completions and /v1/models.
@@ -38,6 +41,7 @@
 - Other GitHub repos (Chosen by the owner): read on all; write only on chosen repos; there the agent works on a feature branch, opens a PR, and never touches main.
 - Generated projects in the workspace folder: branch policy TBD.
 - Logs must not print the API key.
+- Backend exposure (Proposed): bind to loopback (127.0.0.1) by default and verify the bind, not just a localhost health check. Pin the frontend's approved origin. Require a local session or capability for privileged requests; CORS is not authorization. No public tunnel to the backend.
 
 ## Proposed folder structure (not created yet)
 ```
