@@ -26,6 +26,7 @@
 | Backend and agent on the owner's PC for v1 | Chosen. A hosted backend is a later option: it could only work through GitHub repos and would hold keys on a server. |
 | Frontend as an installable PWA (mobile and desktop), alongside the website and the MCP plugin | Chosen. Single user, the owner. |
 | Phone access away from home through a private link such as Tailscale, never a public tunnel | Proposed, later. |
+| Away mode: website with the owner's own model API key stored in his browser, no PC backend, no local folder editing | Chosen, later feature. Details TBD (see open question 8). |
 
 ## Gateway facts (Verified from https://github.com/tashfeenahmed/freellmapi README)
 - Exposes an OpenAI-compatible API under /v1, including /v1/chat/completions and /v1/models.
@@ -72,4 +73,5 @@ Commands: TBD. Nothing is scaffolded, so no commands are Verified.
 5. Plugin route: MCP server (Chosen by the owner) for VS Code, Claude Code and other coding harnesses. MCP transport (stdio or HTTP), exposed tools and approval handling through the host: TBD. Official MCP docs to be checked before design. Affects whether the agent core is kept separate from the web page (Proposed: yes, core is a reusable module). Blocks FR-011.
 6. Integrations: GitHub and Notion first. Use each service's own API for these (Proposed), and decide later whether Composio fronts other apps. Blocks FR-009 and FR-010.
 7. Which repos get write access? Token permissions (Proposed, least privilege): read on all repos; contents and pull requests write only on the chosen repos; expiry set; token never logged. To verify in GitHub docs: a fine-grained token's repo access is set at creation, so "read all, write some" may need two tokens. Blocks FR-009 setup. Notion auth method: TBD, blocks FR-010.
+8. Away mode (Chosen, later): how the agent loop and shared memory run in the browser (for example IndexedDB or sqlite-wasm), which providers allow direct browser calls (CORS), and safe key storage in the browser. Use only on the owner's own devices.
 
