@@ -2,7 +2,7 @@
 
 A personal AI agent that plans and builds small apps with free LLM models. Planned: several workers share one memory, every step is a git commit, and risky actions need your approval. For one user (the owner).
 
-**Status: pre-code.** The docs are written. No application code exists yet. See [PROGRESS.md](PROGRESS.md).
+**Status: Phase 1 scaffold.** The doc spine is on main and the TypeScript core scaffold runs: install, build, lint, test and hello verified clean on Node 22. No agent features yet. See [PROGRESS.md](PROGRESS.md).
 
 ## The experience (planned)
 You type a task. The agent shows a plan, writes files into a local folder, shows a live preview, and commits each step. A 3D, scroll-animated page makes the agent feel alive (design not decided).
@@ -10,11 +10,11 @@ You type a task. The agent shows a plan, writes files into a local folder, shows
 ## Stack
 | Part | Status |
 | --- | --- |
-| Node.js + TypeScript | Proposed |
-| SQLite shared memory | Chosen |
+| Node.js 22 + TypeScript + Express | Chosen |
+| SQLite shared memory (better-sqlite3) | Chosen |
 | Models through FreeLLMAPI, by base URL only | Chosen. Gateway: https://github.com/tashfeenahmed/freellmapi |
 | 3D page (Three.js, GSAP) | Proposed |
-| Runs on the owner's PC | Chosen |
+| Backend and agent run on the owner's PC; frontend on Cloudflare Pages | Chosen |
 
 Details: [TRD.md](TRD.md). Secrets live in a local .env that is never committed; names are in the TRD.
 
@@ -25,7 +25,23 @@ Planned order: working core first, then GitHub and Notion connections, then the 
 See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Setup and commands
-TBD. Nothing is scaffolded yet.
+Requires Node 22+. Copy `.env.example` to `.env` and fill in your values (never commit `.env`).
+
+Windows (VS Code terminal):
+```
+npm.cmd install
+npm.cmd run build
+npm.cmd test
+npm.cmd run hello
+npm.cmd run dev
+```
+
+macOS/Linux: the same commands with `npm` instead of `npm.cmd`.
+
+- `npm run hello`: smoke check, prints one hello line.
+- `npm run dev`: starts the server with reload; health check at http://localhost:3100/health.
+- `npm start`: runs the built server from `dist/`.
+- `npm run lint` and `npm run typecheck`: code checks.
 
 ## Project documents
 - [PRD.md](PRD.md): what and why
@@ -39,3 +55,4 @@ TBD. Nothing is scaffolded yet.
 - [DESIGN.md](DESIGN.md): design rules
 
 License: MIT (see LICENSE).
+
