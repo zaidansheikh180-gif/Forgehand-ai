@@ -18,3 +18,15 @@ test("loadConfig reads env values", () => {
   assert.equal(config.llmBaseUrl, "http://localhost:3001/v1");
   assert.equal(config.maxWorkers, 5);
 });
+
+test("loadConfig defaults host to loopback", () => {
+  const config = loadConfig({} as NodeJS.ProcessEnv);
+  assert.equal(config.host, "127.0.0.1");
+});
+
+test("loadConfig reads a HOST override", () => {
+  const config = loadConfig({
+    HOST: "0.0.0.0",
+  } as unknown as NodeJS.ProcessEnv);
+  assert.equal(config.host, "0.0.0.0");
+});
