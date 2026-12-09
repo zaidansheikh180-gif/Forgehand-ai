@@ -120,3 +120,48 @@ export function getTaskContext(
     }))
     .reverse();
 }
+
+export interface ModelCallInput {
+  stepId: number;
+  routedVia: string | null;
+  statusCode: number;
+  durationMs: number;
+}
+
+export interface ModelCall extends ModelCallInput {
+  id: number;
+  createdAt: string;
+}
+
+/** Metadata only: no prompt, reply or key is ever stored here. */
+export function recordModelCall(db: SqliteDatabase, input: ModelCallInput): number {
+  const result = db
+    .prepare(
+      "INSERT INTO model_calls (step_id, routed_via, status_code, duration_ms, created_at) VALUES (?, ?, ?, ?, ?)"
+    )
+    .run(input.stepId, input.routedVia, input.statusCode, input.durationMs, nowIso());
+  return insertedId(result.lastInsertRowid);
+}
+
+export function listModelCalls(db: SqliteDatabase, stepId: number): ModelCall[] {
+  const rows = db
+    .prepare(
+      "SELECT id, step_id, routed_via, status_code, duration_ms, created_at FROM model_calls WHERE step_id = ? ORDER BY id"
+    )
+    .all(stepId) as Array<{
+    id: number;
+    step_id: number;
+    routed_via: string | null;
+    status_code: number;
+    duration_ms: number;
+    created_at: string;
+  }>;
+  return rows.map((r) => ({
+    id: r.id,
+    stepId: r.step_id,
+    routedVia: r.routed_via,
+    statusCode: r.status_code,
+    durationMs: r.duration_ms,
+    createdAt: r.created_at,
+  }));
+}
