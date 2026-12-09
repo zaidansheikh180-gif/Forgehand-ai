@@ -91,12 +91,38 @@ test("right password sets an HttpOnly strict cookie that opens the app", async (
   });
 });
 
-test("public host is allowed only when configured, with Secure cookie", async () => {
-  await withApp({ ...authEnv, PUBLIC_HOST: "forgehand.example.com" }, async (base) => {
-    const o = await fetch(base + "/login", { method: "POST", headers: { origin: "https://evil.example.com" } });
-    assert.equal(o.status, 403);
-    const ok = await fetch(base + "/login", { method: "POST", headers: { origin: "https://forgehand.example.com", "content-type": "application/x-www-form-urlencoded" }, body: "password=" + PASSWORD, redirect: "manual" });
-    assert.equal(ok.status, 303);
-    assert.match(ok.headers.get("set-cookie") ?? "", /Secure/);
+test("public origins are allowed only when configured; Secure cookie only over https", async () => {
+  const env = { ...authEnv, PUBLIC_ORIGIN: "http://100.64.0.5:3100, https://forgehand.example.com", TRUST_PROXY: "1" };
+  await withApp(env, async (base) => {
+    const form = "application/x-www-form-urlencoded";
+    const bad = await fetch(base + "/login", { method: "POST", headers: { origin: "https://evil.example.com" } });
+    assert.equal(bad.status, 403);
+    const http = await fetch(base + "/login", {
+      method: "POST",
+      headers: { origin: "http://100.64.0.5:3100", "content-type": form },
+      body: "password=" + PASSWORD,
+      redirect: "manual",
+    });
+    assert.equal(http.status, 303);
+    assert.doesNotMatch(http.headers.get("set-cookie") ?? "", /Secure/);
+    const https = await fetch(base + "/login", {
+      method: "POST",
+      headers: { origin: "https://forgehand.example.com", "content-type": form, "x-forwarded-proto": "https" },
+      body: "password=" + PASSWORD,
+      redirect: "manual",
+    });
+    assert.equal(https.status, 303);
+    assert.match(https.headers.get("set-cookie") ?? "", /Secure/);
   });
+});
+
+test("an unlisted public origin is refused when none is configured", async () => {
+  await withApp(authEnv, async (base) => {
+    const r = await fetch(base + "/login", { method: "POST", headers: { origin: "http://100.64.0.5:3100" } });
+    assert.equal(r.status, 403);
+  });
+});
+
+test("bad PUBLIC_ORIGIN fails fast", () => {
+  assert.throws(() => loadConfig({ PUBLIC_ORIGIN: "ftp://x" }));
 });
