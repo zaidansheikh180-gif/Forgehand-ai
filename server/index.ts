@@ -4,6 +4,10 @@ import { runMigrations } from "./db/migrate.js";
 import { createApp } from "./app.js";
 
 const config = loadConfig();
+if ((config.publicOrigins.length > 0 || config.trustProxy) && !config.authPassword) {
+  console.error("Refusing to start: PUBLIC_ORIGIN or TRUST_PROXY is set but AUTH_PASSWORD is not. The server would be reachable without a login.");
+  process.exit(1);
+}
 const loopback = ["127.0.0.1", "localhost", "::1"].includes(config.host);
 if (!loopback && !config.authPassword) {
   console.error("Refusing to listen on a non-loopback address without AUTH_PASSWORD.");
