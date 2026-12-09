@@ -11,9 +11,11 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Repo created with README, MIT license and Node .gitignore (Verified).
 - Doc spine committed to main. Phase 1 (TASK-001) core scaffold committed and verified (2026-12-08): Node 22, TypeScript, Express, better-sqlite3. No agent features yet.
 - Phase 2 (TASK-002) committed and verified (2026-12-09): SQLite file, numbered migrations, all six BACKEND_SCHEMA tables, task-scoped memory store, loopback-only server bind. See the log entry for evidence.
+- Phase 4 TASK-003 (2026-12-09): gateway client, task-scoped prompts, model_calls store, origin-pinned loopback API and local test page committed; 37/37 tests, build, types, lint pass off-phone. Owner's Termux run pending.
 - Blocked: design (undecided), Notion auth method. GitHub auth and access rules are decided; the list of write repos is TBD.
 
 ## Next up
+0. Phase 4 TASK-003 done in code; owner pulls and runs it in Termux (README). Then TASK-004 (plan-then-write loop).
 1. Owner runs Phase 1 + Phase 2 on his PC (commands in README) and confirms; better-sqlite3 needs its native build to succeed there.
 2. Phase 4: TASK-003 gateway client (list models, chat request, streaming, X-Routed-Via), prompts built only from getTaskContext per the minimal-context rule in BACKEND_SCHEMA.
 3. Open design decisions (3D page) and the frontend framework question can proceed in parallel.
@@ -40,3 +42,11 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Verification (2026-12-09, on this machine, Node v24): build, typecheck and lint clean; test:coverage 100.00% lines, 97.30% branches, 19/19 pass; security scan: no hardcoded secrets, no key or token values in logs, all SQL parameterized; diff review of both commits clean. Smoke test of the built server (dist/) on a temp DB_PATH: server bound to 127.0.0.1, /health returned db ok, 1 migration applied, WAL files present.
 - Also committed: the owner's pending package.json allowScripts entry as its own chore commit (266d8fe). .env.example gained HOST and PORT names; README documents the loopback bind and DB auto-creation.
 - Not verified on the owner's PC yet (Next up item 1).
+
+### 2026-12-09 (Phase 4)
+- Doc sync: IMPLEMENTATION_PLAN now says Phase 2 implemented and Termux-verified (Windows native SQLite check pending), Phase 3 N/A, Phase 4 TASK-003 implemented.
+- TDD: RED first (tests/gateway.test.ts failed on missing server/gateway modules), then GREEN. Added tests/api.test.ts. 37/37 pass; typecheck and lint clean; build clean.
+- Gateway client uses built-in fetch against LLM_BASE_URL with the unified key; errors never echo the key; 429 surfaces as GatewayError.rateLimited with retry-after; X-Routed-Via captured per call. Prompts come only from getTaskContext (minimal-context rule). /api/chat sends only the typed prompt.
+- Guardrails kept: loopback bind, Host and Origin pinned to this server's own loopback address (403 otherwise), no tunnel. Router already retries on 429/5xx, so the client does not retry itself.
+- Fixed on the way: empty env values (copied .env.example) now fall back to defaults; before, an empty HOST would have bound all interfaces. Test added.
+- Not yet done: TASK-004 agent loop; wiring recordModelCall into steps (needs the loop).
