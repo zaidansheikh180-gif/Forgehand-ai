@@ -24,8 +24,8 @@ export function createApp(
   app.use(express.json({ limit: "64kb" }));
 
   // Pinned origin + Host check: only loopback, or the one configured public host, may call it.
-  const publicHost = config.authPassword ? config.publicHost : undefined;
-  if (publicHost) app.set("trust proxy", 1);
+  const publicOrigins = config.authPassword ? config.publicOrigins : [];
+  if (config.trustProxy) app.set("trust proxy", 1);
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.path === "/health") {
       next();
@@ -34,9 +34,9 @@ export function createApp(
     const port = req.socket.localPort;
     const allowed = [`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`];
     const origins = allowed.map((h) => `http://${h}`);
-    if (publicHost) {
-      allowed.push(publicHost);
-      origins.push(`https://${publicHost}`);
+    for (const o of publicOrigins) {
+      allowed.push(new URL(o).host);
+      origins.push(o);
     }
     const host = req.headers.host ?? "";
     const origin = req.headers.origin;
@@ -55,7 +55,6 @@ export function createApp(
     installAuth(app, {
       password: config.authPassword,
       secret: config.sessionSecret,
-      secureCookie: Boolean(publicHost),
     });
   } else {
     app.post("/logout", (_req, res) => res.redirect(303, "/"));
