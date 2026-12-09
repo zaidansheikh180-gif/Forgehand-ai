@@ -63,6 +63,19 @@ test("listModels sends bearer key and returns ids", async () => {
   assert.equal(path, "/v1/models");
 });
 
+test("listModels strips the models/ prefix some providers add", async () => {
+  await withServer(
+    (_req, res) => {
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify({ data: [{ id: "models/gemini-x" }, { id: "plain" }] }));
+    },
+    async (baseUrl) => {
+      const client = createGatewayClient({ baseUrl, apiKey: "k" });
+      assert.deepEqual(await client.listModels(), ["gemini-x", "plain"]);
+    }
+  );
+});
+
 test("chat returns text and X-Routed-Via", async () => {
   let sent: { model?: string; stream?: boolean; messages?: unknown[] } = {};
   await withServer(
