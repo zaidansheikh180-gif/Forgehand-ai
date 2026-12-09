@@ -1,0 +1,26 @@
+# Render Blueprint: one web service. Fill the two secrets in the dashboard.
+services:
+  - type: web
+    name: forgehand
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /tmp/forgehand.db
+      - key: WORKSPACE_DIR
+        value: /tmp/workspace
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
