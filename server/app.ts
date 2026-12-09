@@ -8,6 +8,8 @@ import {
   type GatewayClient,
 } from "./gateway/client.js";
 import { PAGE_HTML } from "./page.js";
+import { createAgentTask, runAgentTask } from "./agent/loop.js";
+import { getTask, listSteps } from "./db/store.js";
 
 export type GatewayFactory = () => GatewayClient;
 
@@ -93,6 +95,43 @@ export function createApp(
       if (res.headersSent) res.end();
       else sendError(res, err);
     }
+  });
+
+  // Start an agent task. Runs in the background; poll GET /api/tasks/:id.
+  app.post("/api/tasks", (req, res) => {
+    const { model, prompt, project } = (req.body ?? {}) as {
+      model?: unknown;
+      prompt?: unknown;
+      project?: unknown;
+    };
+    if (typeof model !== "string" || !model || typeof prompt !== "string" || !prompt.trim()) {
+      res.status(400).json({ error: "model and prompt are required" });
+      return;
+    }
+    if (!config.workspaceDir) {
+      res.status(503).json({ error: "WORKSPACE_DIR is not set" });
+      return;
+    }
+    try {
+      const gateway = gatewayFactory();
+      const deps = { db, gateway, model, workspaceDir: config.workspaceDir };
+      const name = typeof project === "string" && project.trim() ? project : prompt.slice(0, 40);
+      const { taskId, projectDir } = createAgentTask(deps, { projectName: name, prompt });
+      void runAgentTask(deps, taskId, projectDir).catch(() => undefined);
+      res.status(202).json({ taskId });
+    } catch (err) {
+      sendError(res, err);
+    }
+  });
+
+  app.get("/api/tasks/:id", (req, res) => {
+    const id = Number.parseInt(req.params.id, 10);
+    const task = Number.isFinite(id) ? getTask(db, id) : null;
+    if (!task) {
+      res.status(404).json({ error: "task not found" });
+      return;
+    }
+    res.json({ taskId: task.id, status: task.status, steps: listSteps(db, task.id) });
   });
 
   return app;
