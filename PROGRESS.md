@@ -75,3 +75,7 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Gemini works through the existing client: base URL https://generativelanguage.googleapis.com/v1beta/openai, bearer key. Fix: model ids like "models/x" are stripped to "x". 59/59 tests.
 - Not verified on the owner's phone: Tailscale daemon and Funnel in Termux, a real Gemini call.
 - Fallback if Funnel fails in Termux: Cloudflare Quick Tunnel (pkg install cloudflared). The address changes each run, so PUBLIC_ORIGIN would need updating each time.
+
+### 2026-12-10 (publish safety)
+- Server now refuses to start when PUBLIC_ORIGIN or TRUST_PROXY is set without AUTH_PASSWORD. Added scripts/smoke-auth.sh (signed-out check: / redirects, all /api calls 401, wrong Host 403, no password sent). Verified it passes against an auth-enabled build and FAILs against one without auth.
+- DEPLOY.md reordered: stop old server and reset Funnel, set login locally, smoke test on loopback, only then publish and test the public URL.
