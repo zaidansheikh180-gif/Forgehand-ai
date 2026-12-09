@@ -4,6 +4,19 @@ import { runMigrations } from "./db/migrate.js";
 import { createApp } from "./app.js";
 
 const config = loadConfig();
+const loopback = ["127.0.0.1", "localhost", "::1"].includes(config.host);
+if (!loopback && !config.authPassword) {
+  console.error("Refusing to listen on a non-loopback address without AUTH_PASSWORD.");
+  process.exit(1);
+}
+if (config.authPassword && config.authPassword.length < 12) {
+  console.error("AUTH_PASSWORD must be at least 12 characters.");
+  process.exit(1);
+}
+if (config.authPassword && (config.sessionSecret ?? "").length < 32) {
+  console.error("SESSION_SECRET must be at least 32 characters when AUTH_PASSWORD is set.");
+  process.exit(1);
+}
 const db = openDatabase(config.dbPath);
 const applied = runMigrations(db);
 const app = createApp(db, config);
