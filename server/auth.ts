@@ -4,7 +4,6 @@ import type { NextFunction, Request, Response } from "express";
 export interface AuthOptions {
   password: string;
   secret: string;
-  secureCookie: boolean;
   now?: () => number;
 }
 
@@ -63,8 +62,9 @@ export function installAuth(app: import("express").Express, opts: AuthOptions): 
   const clientKey = (req: Request) => req.ip ?? req.socket.remoteAddress ?? "unknown";
   const recent = (key: string) => (fails.get(key) ?? []).filter((t) => t > now() - WINDOW_MS);
 
-  const cookieAttrs = (maxAgeSec: number) =>
-    `Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSec}${opts.secureCookie ? "; Secure" : ""}`;
+  // Secure only when the request really came over https; browsers drop Secure cookies on plain http.
+  const cookieAttrs = (req: Request, maxAgeSec: number) =>
+    `Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSec}${req.secure ? "; Secure" : ""}`;
 
   app.use((_req, res, next) => {
     res.setHeader("X-Frame-Options", "DENY");
@@ -91,12 +91,12 @@ export function installAuth(app: import("express").Express, opts: AuthOptions): 
     }
     fails.delete(key);
     const token = signSession(opts.secret, now() + SESSION_MS);
-    res.setHeader("Set-Cookie", `${COOKIE}=${token}; ${cookieAttrs(SESSION_MS / 1000)}`);
+    res.setHeader("Set-Cookie", `${COOKIE}=${token}; ${cookieAttrs(req, SESSION_MS / 1000)}`);
     res.redirect(303, "/");
   });
 
-  app.post("/logout", (_req, res) => {
-    res.setHeader("Set-Cookie", `${COOKIE}=; ${cookieAttrs(0)}`);
+  app.post("/logout", (req, res) => {
+    res.setHeader("Set-Cookie", `${COOKIE}=; ${cookieAttrs(req, 0)}`);
     res.redirect(303, "/login");
   });
 
