@@ -7,6 +7,9 @@ export interface ForgehandConfig {
   dbPath: string;
   port: number;
   host: string;
+  authPassword: string | undefined;
+  sessionSecret: string | undefined;
+  publicHost: string | undefined;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ForgehandConfig {
@@ -19,5 +22,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ForgehandConfi
     dbPath: env.DB_PATH || "data/forgehand.db",
     port: Number.parseInt(env.PORT || "3100", 10),
     host: env.HOST || "127.0.0.1",
+    authPassword: env.AUTH_PASSWORD || undefined,
+    sessionSecret: env.SESSION_SECRET || undefined,
+    publicHost: env.PUBLIC_HOST || env.RENDER_EXTERNAL_HOSTNAME || undefined,
   };
 }
