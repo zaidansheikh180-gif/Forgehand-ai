@@ -46,6 +46,9 @@ macOS/Linux: the same commands with `npm` instead of `npm.cmd`.
 
 The server binds to loopback (127.0.0.1) by default; set `HOST` in `.env` to override. The SQLite database is created and migrated automatically at `DB_PATH` (default `data/forgehand.db`, gitignored).
 
+## Hosting
+To use Forgehand from any device, host it with the built-in password login. See [DEPLOY.md](DEPLOY.md).
+
 ## Project documents
 - [PRD.md](PRD.md): what and why
 - [TRD.md](TRD.md): stack and constraints
