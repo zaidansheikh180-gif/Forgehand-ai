@@ -9,6 +9,7 @@ import {
 } from "./gateway/client.js";
 import { PAGE_HTML } from "./page.js";
 import { createAgentTask, runAgentTask } from "./agent/loop.js";
+import { installAuth } from "./auth.js";
 import { getTask, listSteps } from "./db/store.js";
 
 export type GatewayFactory = () => GatewayClient;
@@ -22,20 +23,43 @@ export function createApp(
   const app = express();
   app.use(express.json({ limit: "64kb" }));
 
-  // Pinned origin + Host check: only this server's own loopback page may call it.
+  // Pinned origin + Host check: only loopback, or the one configured public host, may call it.
+  const publicHost = config.authPassword ? config.publicHost : undefined;
+  if (publicHost) app.set("trust proxy", 1);
   app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path === "/health") {
+      next();
+      return;
+    }
     const port = req.socket.localPort;
     const allowed = [`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`];
+    const origins = allowed.map((h) => `http://${h}`);
+    if (publicHost) {
+      allowed.push(publicHost);
+      origins.push(`https://${publicHost}`);
+    }
     const host = req.headers.host ?? "";
     const origin = req.headers.origin;
     const hostOk = allowed.includes(host);
-    const originOk = origin === undefined || allowed.some((h) => origin === `http://${h}`);
+    const originOk = origin === undefined || origins.includes(origin);
     if (!hostOk || !originOk) {
       res.status(403).json({ error: "forbidden origin" });
       return;
     }
     next();
   });
+
+  app.use(express.urlencoded({ extended: false, limit: "4kb" }));
+  if (config.authPassword) {
+    if (!config.sessionSecret) throw new Error("SESSION_SECRET is required when AUTH_PASSWORD is set");
+    installAuth(app, {
+      password: config.authPassword,
+      secret: config.sessionSecret,
+      secureCookie: Boolean(publicHost),
+    });
+  } else {
+    app.post("/logout", (_req, res) => res.redirect(303, "/"));
+  }
 
   app.get("/health", (_req, res) => {
     let dbStatus = "ok";
