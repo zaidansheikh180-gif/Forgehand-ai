@@ -165,3 +165,57 @@ export function listModelCalls(db: SqliteDatabase, stepId: number): ModelCall[] 
     createdAt: r.created_at,
   }));
 }
+
+export function setTaskStatus(db: SqliteDatabase, taskId: number, status: string): void {
+  db.prepare("UPDATE tasks SET status = ? WHERE id = ?").run(status, taskId);
+}
+
+export function setStepStatus(db: SqliteDatabase, stepId: number, status: string): void {
+  db.prepare("UPDATE steps SET status = ? WHERE id = ?").run(status, stepId);
+}
+
+export interface TaskRow {
+  id: number;
+  projectId: number;
+  prompt: string;
+  status: string;
+  createdAt: string;
+}
+
+export interface StepRow {
+  id: number;
+  taskId: number;
+  description: string;
+  status: string;
+  commitSha: string | null;
+}
+
+export function getTask(db: SqliteDatabase, taskId: number): TaskRow | null {
+  const r = db
+    .prepare("SELECT id, project_id, prompt, status, created_at FROM tasks WHERE id = ?")
+    .get(taskId) as
+    | { id: number; project_id: number; prompt: string; status: string; created_at: string }
+    | undefined;
+  return r
+    ? { id: r.id, projectId: r.project_id, prompt: r.prompt, status: r.status, createdAt: r.created_at }
+    : null;
+}
+
+export function listSteps(db: SqliteDatabase, taskId: number): StepRow[] {
+  const rows = db
+    .prepare("SELECT id, task_id, description, status, commit_sha FROM steps WHERE task_id = ? ORDER BY id")
+    .all(taskId) as Array<{
+    id: number;
+    task_id: number;
+    description: string;
+    status: string;
+    commit_sha: string | null;
+  }>;
+  return rows.map((r) => ({
+    id: r.id,
+    taskId: r.task_id,
+    description: r.description,
+    status: r.status,
+    commitSha: r.commit_sha,
+  }));
+}
