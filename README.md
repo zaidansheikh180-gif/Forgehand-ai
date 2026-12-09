@@ -59,3 +59,11 @@ The server binds to loopback (127.0.0.1) by default; set `HOST` in `.env` to ove
 
 License: MIT (see LICENSE).
 
+
+## Run on a phone (Termux)
+```
+cp .env.example .env   # then set LLM_BASE_URL (ends in /v1) and LLM_API_KEY
+npm install && npm test && npm run build
+set -a; . ./.env; set +a; npm start
+```
+Open http://127.0.0.1:3100 in the phone browser. Tap Fetch models, pick one, send a prompt. The server listens on loopback only.
