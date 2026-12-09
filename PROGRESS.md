@@ -69,3 +69,9 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Code: PUBLIC_ORIGIN (comma-separated full origins) replaces PUBLIC_HOST (still read, as https); Secure cookie only when the request came over https (a Secure cookie is dropped on http, which would have broken login); trust proxy only with TRUST_PROXY=1 or on Render (before, an X-Forwarded-For header could dodge the login lockout); startup warning when bound publicly with no PUBLIC_ORIGIN.
 - 58/58 tests pass, lint and build clean. Smoke test with curl against the built server on 0.0.0.0: wrong Host 403, anonymous API 401, login over http sets a non-Secure cookie, cookie opens / (200).
 - Not verified: Termux and Tailscale on the owner's real phone.
+
+### 2026-12-09 (Funnel + Gemini)
+- Owner chose Tailscale Funnel (public https link to the Termux server, login as the gate) and the Google Gemini free tier as the model. Verified from Tailscale source (ipn/ipnlocal/serve.go) that Funnel sets X-Forwarded-For and X-Forwarded-Proto itself, so TRUST_PROXY=1 and the https Secure cookie are right behind it; Forgehand can stay bound to loopback.
+- Gemini works through the existing client: base URL https://generativelanguage.googleapis.com/v1beta/openai, bearer key. Fix: model ids like "models/x" are stripped to "x". 59/59 tests.
+- Not verified on the owner's phone: Tailscale daemon and Funnel in Termux, a real Gemini call.
+- Fallback if Funnel fails in Termux: Cloudflare Quick Tunnel (pkg install cloudflared). The address changes each run, so PUBLIC_ORIGIN would need updating each time.
