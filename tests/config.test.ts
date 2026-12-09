@@ -30,3 +30,11 @@ test("loadConfig reads a HOST override", () => {
   } as unknown as NodeJS.ProcessEnv);
   assert.equal(config.host, "0.0.0.0");
 });
+
+test("empty env values (as in a copied .env.example) fall back to safe defaults", () => {
+  const c = loadConfig({ HOST: "", PORT: "", DB_PATH: "", MAX_WORKERS: "" });
+  assert.equal(c.host, "127.0.0.1");
+  assert.equal(c.port, 3100);
+  assert.equal(c.dbPath, "data/forgehand.db");
+  assert.equal(c.maxWorkers, 3);
+});
