@@ -58,3 +58,8 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - API: POST /api/tasks {model, prompt, project?} returns 202 and runs in the background; GET /api/tasks/:id gives status and steps. Needs WORKSPACE_DIR (503 otherwise).
 - TDD evidence: tests written with the code; 49/49 pass, typecheck, lint and build clean on Node 22+. Not yet run against a real gateway (none configured).
 - Not yet done: git commit per step (TASK-005), approvals (TASK-006), chat page for tasks.
+
+### 2026-12-09 (Hosting prep)
+- Owner wants Forgehand as a website usable from any device, not only Termux. Added password login (signed HttpOnly session cookie, login lockout after 5 failures, no new dependencies), PUBLIC_HOST allowance in the Host/Origin check, refusal to bind a non-loopback address without AUTH_PASSWORD, a ChatGPT-style mobile chat page (dark by default with a light toggle, slide-in menu with saved chats kept in the browser, Build mode that runs an agent task), render.yaml and DEPLOY.md.
+- 56/56 tests pass (7 new in tests/auth.test.ts), lint and build clean. Smoke test of dist/: exits without auth on 0.0.0.0; with auth, /health 200, /api 401, / redirects to /login.
+- Not done: the actual deploy (needs the owner's Render account), a reachable gateway for the hosted server, persistent disk.
