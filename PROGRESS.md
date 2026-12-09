@@ -63,3 +63,9 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Owner wants Forgehand as a website usable from any device, not only Termux. Added password login (signed HttpOnly session cookie, login lockout after 5 failures, no new dependencies), PUBLIC_HOST allowance in the Host/Origin check, refusal to bind a non-loopback address without AUTH_PASSWORD, a ChatGPT-style mobile chat page (dark by default with a light toggle, slide-in menu with saved chats kept in the browser, Build mode that runs an agent task), render.yaml and DEPLOY.md.
 - 56/56 tests pass (7 new in tests/auth.test.ts), lint and build clean. Smoke test of dist/: exits without auth on 0.0.0.0; with auth, /health 200, /api 401, / redirects to /login.
 - Not done: the actual deploy (needs the owner's Render account), a reachable gateway for the hosted server, persistent disk.
+
+### 2026-12-09 (Hosting prep, Tailscale route)
+- Owner has no card, so Oracle, Hetzner and Render are out for now. Interim: keep running in Termux and reach it over Tailscale (private 100.x address, plain http inside the encrypted tailnet). Oracle stays the later move.
+- Code: PUBLIC_ORIGIN (comma-separated full origins) replaces PUBLIC_HOST (still read, as https); Secure cookie only when the request came over https (a Secure cookie is dropped on http, which would have broken login); trust proxy only with TRUST_PROXY=1 or on Render (before, an X-Forwarded-For header could dodge the login lockout); startup warning when bound publicly with no PUBLIC_ORIGIN.
+- 58/58 tests pass, lint and build clean. Smoke test with curl against the built server on 0.0.0.0: wrong Host 403, anonymous API 401, login over http sets a non-Secure cookie, cookie opens / (200).
+- Not verified: Termux and Tailscale on the owner's real phone.
