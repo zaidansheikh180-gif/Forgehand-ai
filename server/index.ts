@@ -17,6 +17,9 @@ if (config.authPassword && (config.sessionSecret ?? "").length < 32) {
   console.error("SESSION_SECRET must be at least 32 characters when AUTH_PASSWORD is set.");
   process.exit(1);
 }
+if (!loopback && config.publicOrigins.length === 0) {
+  console.warn("PUBLIC_ORIGIN is not set: only loopback addresses will be accepted. Set it to the address you will open, e.g. http://100.64.0.5:3100.");
+}
 const db = openDatabase(config.dbPath);
 const applied = runMigrations(db);
 const app = createApp(db, config);
