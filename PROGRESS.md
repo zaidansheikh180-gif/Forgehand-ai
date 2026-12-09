@@ -15,7 +15,7 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Blocked: design (undecided), Notion auth method. GitHub auth and access rules are decided; the list of write repos is TBD.
 
 ## Next up
-0. Phase 4 TASK-003 done in code; owner pulls and runs it in Termux (README). Then TASK-004 (plan-then-write loop).
+0. Phase 4 TASK-004 done in code; owner pulls it in Termux and, once a gateway URL and key are in .env (and WORKSPACE_DIR set), runs one small task through POST /api/tasks. Then Phase 5 (TASK-005 git per step, TASK-006 approvals).
 1. Owner runs Phase 1 + Phase 2 on his PC (commands in README) and confirms; better-sqlite3 needs its native build to succeed there.
 2. Phase 4: TASK-003 gateway client (list models, chat request, streaming, X-Routed-Via), prompts built only from getTaskContext per the minimal-context rule in BACKEND_SCHEMA.
 3. Open design decisions (3D page) and the frontend framework question can proceed in parallel.
@@ -50,3 +50,11 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Guardrails kept: loopback bind, Host and Origin pinned to this server's own loopback address (403 otherwise), no tunnel. Router already retries on 429/5xx, so the client does not retry itself.
 - Fixed on the way: empty env values (copied .env.example) now fall back to defaults; before, an empty HOST would have bound all interfaces. Test added.
 - Not yet done: TASK-004 agent loop; wiring recordModelCall into steps (needs the loop).
+
+### 2026-12-09 (Phase 4, TASK-004)
+- Agent loop: one model call plans the task as at most 8 steps (JSON, one repair retry), then one call per step writes the listed files. Replies are JSON; fenced JSON is accepted.
+- Guardrails: files are written only inside WORKSPACE_DIR/<project>; absolute paths, "..", NUL, symlink escapes, files outside the plan, and files over 200 KB are refused. No shell, no deletes in this phase (those need the approval gate, TASK-006). Prompts still come only from getTaskContext. Model call metadata (route, status, duration) is logged per step; no prompts, replies or keys.
+- Error paths: a gateway 429 stops the task as rate_limited (earlier files kept, the router already retries), other gateway errors and bad JSON fail the task; each leaves a note in task memory.
+- API: POST /api/tasks {model, prompt, project?} returns 202 and runs in the background; GET /api/tasks/:id gives status and steps. Needs WORKSPACE_DIR (503 otherwise).
+- TDD evidence: tests written with the code; 49/49 pass, typecheck, lint and build clean on Node 22+. Not yet run against a real gateway (none configured).
+- Not yet done: git commit per step (TASK-005), approvals (TASK-006), chat page for tasks.
