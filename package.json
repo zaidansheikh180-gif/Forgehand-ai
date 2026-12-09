@@ -10,7 +10,7 @@
   "scripts": {
     "hello": "tsx server/hello.ts",
     "dev": "tsx watch server/index.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/copy-migrations.mjs",
     "start": "node dist/index.js",
     "test": "node --import tsx --test \"tests/*.test.ts\"",
     "test:coverage": "node --import tsx --test --experimental-test-coverage \"tests/*.test.ts\"",

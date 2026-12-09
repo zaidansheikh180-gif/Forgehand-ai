@@ -6,6 +6,7 @@ export interface ForgehandConfig {
   maxWorkers: number;
   dbPath: string;
   port: number;
+  host: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ForgehandConfig {
@@ -17,5 +18,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ForgehandConfi
     maxWorkers: Number.parseInt(env.MAX_WORKERS ?? "3", 10),
     dbPath: env.DB_PATH ?? "data/forgehand.db",
     port: Number.parseInt(env.PORT ?? "3100", 10),
+    host: env.HOST ?? "127.0.0.1",
   };
 }
