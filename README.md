@@ -42,6 +42,9 @@ macOS/Linux: the same commands with `npm` instead of `npm.cmd`.
 - `npm run dev`: starts the server with reload; health check at http://localhost:3100/health.
 - `npm start`: runs the built server from `dist/`.
 - `npm run lint` and `npm run typecheck`: code checks.
+- `npm run test:coverage`: tests with coverage.
+
+The server binds to loopback (127.0.0.1) by default; set `HOST` in `.env` to override. The SQLite database is created and migrated automatically at `DB_PATH` (default `data/forgehand.db`, gitignored).
 
 ## Project documents
 - [PRD.md](PRD.md): what and why

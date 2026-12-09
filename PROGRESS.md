@@ -10,11 +10,12 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 ## Current status
 - Repo created with README, MIT license and Node .gitignore (Verified).
 - Doc spine committed to main. Phase 1 (TASK-001) core scaffold committed and verified (2026-12-08): Node 22, TypeScript, Express, better-sqlite3. No agent features yet.
+- Phase 2 (TASK-002) committed and verified (2026-12-09): SQLite file, numbered migrations, all six BACKEND_SCHEMA tables, task-scoped memory store, loopback-only server bind. See the log entry for evidence.
 - Blocked: design (undecided), Notion auth method. GitHub auth and access rules are decided; the list of write repos is TBD.
 
 ## Next up
-1. Owner runs the Phase 1 scaffold on his PC (commands in README) and confirms.
-2. Phase 2: TASK-002, SQLite file, migrations and tables from BACKEND_SCHEMA.
+1. Owner runs Phase 1 + Phase 2 on his PC (commands in README) and confirms; better-sqlite3 needs its native build to succeed there.
+2. Phase 4: TASK-003 gateway client (list models, chat request, streaming, X-Routed-Via), prompts built only from getTaskContext per the minimal-context rule in BACKEND_SCHEMA.
 3. Open design decisions (3D page) and the frontend framework question can proceed in parallel.
 
 ## Log
@@ -29,3 +30,13 @@ Chosen order: working core first, then GitHub and Notion integrations in v1, the
 - Owner decisions: backend and agent stay on his PC for v1; the frontend will be an installable PWA (mobile and desktop) alongside the website and the MCP plugin; single user, the owner. Proposed, later: phone access away from home through a private link such as Tailscale, never a public tunnel. Safety note recorded in TRD: loopback-only bind by default, pinned frontend origin, local session or capability for privileged requests.
 - Owner decision: Away mode is a later feature. The website lets him paste any model's API key, kept only in his browser, and call providers directly while he is away from his PC. All features except local folder editing. TBD: browser-side agent loop and memory, which providers allow direct browser calls, key storage safety.
 - Owner requirement: a Fetch models button with a clearly visible dropdown on the main chat screen, in PC mode and Away mode (FR-012). Acceptance: visible, populated after fetch, error state if the fetch fails.
+
+### 2026-12-09
+- Owner approved the Phase 2 plan with recommended defaults: trigger-enforced append-only memory_entries, ordered log (no full-text search), one SQLite file, chat-history table deferred until FR-001, store functions now only for projects/tasks/steps/memory_entries (approvals and model_calls tables exist; their store functions come with Phases 4 to 6). Evidence for this phase goes in this log, per owner choice.
+- Decisions recorded in BACKEND_SCHEMA: the minimal-context rule (the only memory read path is getTaskContext(taskId), task-scoped and capped at 50; Phase 4 gateway prompts must be built only from task-scoped queries so providers receive only the context a task needs) and loopback-only bind with HOST override.
+- TDD run (node:test), commits to main per repo rule:
+  - RED (commit 1925b56): npm test ran 7 tests, 2 passed, 5 failed for the intended reasons only: loadConfig host default/override assertions failed (host not implemented) and the three new test files failed on missing modules (server/db/connection, server/db/migrate, server/db/store, server/app).
+  - GREEN (commit f3a5fec): implemented migrations (001_init.sql: six tables, two indexes, append-only triggers, schema_migrations), store with parameterized queries, createApp extraction, loopback bind. npm test: 19/19 passed.
+- Verification (2026-12-09, on this machine, Node v24): build, typecheck and lint clean; test:coverage 100.00% lines, 97.30% branches, 19/19 pass; security scan: no hardcoded secrets, no key or token values in logs, all SQL parameterized; diff review of both commits clean. Smoke test of the built server (dist/) on a temp DB_PATH: server bound to 127.0.0.1, /health returned db ok, 1 migration applied, WAL files present.
+- Also committed: the owner's pending package.json allowScripts entry as its own chore commit (266d8fe). .env.example gained HOST and PORT names; README documents the loopback bind and DB auto-creation.
+- Not verified on the owner's PC yet (Next up item 1).
