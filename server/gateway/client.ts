@@ -100,7 +100,10 @@ export function createGatewayClient(opts: GatewayClientOptions): GatewayClient {
     async listModels() {
       const res = await request("/models", { method: "GET" });
       const json = (await res.json()) as { data?: Array<{ id?: string }> };
-      return (json.data ?? []).map((m) => m.id).filter((id): id is string => !!id);
+      // Gemini lists ids as "models/<name>"; chat wants the bare name.
+      return (json.data ?? [])
+        .map((m) => m.id?.replace(/^models\//, ""))
+        .filter((id): id is string => !!id);
     },
 
     async chat(req) {
